@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Synchronator — Coming Soon</title>
+  <meta
+    name="description"
+    content="Synchronator is a synchronization module for keeping documentation and data collections aligned across multiple locations. Coming soon."
+  />
+  <meta name="theme-color" content="#0b1020" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1020'/%3E%3Cpath d='M9 16a7 7 0 0 1 11.9-5M23 16a7 7 0 0 1-11.9 5' fill='none' stroke='%235eead4' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%235eead4'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <path
+          d="M8.5 16a7.5 7.5 0 0 1 12.8-5.3M23.5 16a7.5 7.5 0 0 1-12.8 5.3"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+        />
+        <path
+          d="M19.5 7.5l2.2 3.3-3.7 1.1M12.5 24.5l-2.2-3.3 3.7-1.1"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <circle cx="16" cy="16" r="2.2" fill="currentColor" />
+      </svg>
+      <span>synchronator</span>
+    </a>
+
+    <nav class="header-actions" aria-label="Links">
+      <a
+        class="repo-link"
+        href="https://github.com/kreier/synchronator"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        GitHub
+        <span aria-hidden="true">↗</span>
+      </a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="status-pill" role="status">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Synchronization Module · Coming Soon</span>
+      </div>
+
+      <h1>Keep every location <span class="accent">in sync</span>.</h1>
+
+      <p class="lead">
+        <strong>Synchronator</strong> is a lightweight synchronization module
+        designed to keep documentation and data collections aligned across
+        multiple locations. First release is on the way.
+      </p>
+
+      <div class="cta-row">
+        <a
+          class="btn btn-primary"
+          href="https://github.com/kreier/synchronator"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Follow on GitHub
+        </a>
+        <button class="btn btn-secondary" id="toggle-sync" type="button" aria-pressed="true">
+          Pause Preview
+        </button>
+      </div>
+    </section>
+
+    <section class="topology-card" aria-label="Synchronization topology preview">
+      <div class="topology-bar">
+        <span class="mono-label">sync://topology/preview</span>
+        <span class="mono-status" id="sync-status">STATE: SYNCING</span>
+      </div>
+
+      <svg class="topology-svg" id="topology" viewBox="0 0 760 280" role="img" aria-label="Diagram showing documentation and data locations connected to the Synchronator hub">
+        <defs>
+          <linearGradient id="linkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#5eead4" stop-opacity="0.25" />
+            <stop offset="50%" stop-color="#5eead4" stop-opacity="0.9" />
+            <stop offset="100%" stop-color="#818cf8" stop-opacity="0.35" />
+          </linearGradient>
+        </defs>
+
+        <!-- Connections -->
+        <g class="links">
+          <path id="link-docs" d="M 160 72 C 260 72, 285 140, 380 140" />
+          <path id="link-data" d="M 160 208 C 260 208, 285 140, 380 140" />
+          <path id="link-mirror" d="M 380 140 C 475 140, 500 72, 600 72" />
+          <path id="link-archive" d="M 380 140 C 475 140, 500 208, 600 208" />
+        </g>
+
+        <!-- Animated data packets -->
+        <g class="packets" aria-hidden="true">
+          <circle class="packet p1" r="4.5" />
+          <circle class="packet p2" r="4.5" />
+          <circle class="packet p3" r="4.5" />
+          <circle class="packet p4" r="4.5" />
+        </g>
+
+        <!-- Outer nodes -->
+        <g class="node" transform="translate(36, 40)">
+          <rect width="128" height="64" rx="12" />
+          <text x="20" y="29" class="node-title">Docs</text>
+          <text x="20" y="47" class="node-sub">primary source</text>
+        </g>
+
+        <g class="node" transform="translate(36, 176)">
+          <rect width="128" height="64" rx="12" />
+          <text x="20" y="29" class="node-title">Data</text>
+          <text x="20" y="47" class="node-sub">collected sets</text>
+        </g>
+
+        <g class="node" transform="translate(596, 40)">
+          <rect width="128" height="64" rx="12" />
+          <text x="20" y="29" class="node-title">Mirror</text>
+          <text x="20" y="47" class="node-sub">remote target</text>
+        </g>
+
+        <g class="node" transform="translate(596, 176)">
+          <rect width="128" height="64" rx="12" />
+          <text x="20" y="29" class="node-title">Archive</text>
+          <text x="20" y="47" class="node-sub">backup location</text>
+        </g>
+
+        <!-- Center hub -->
+        <g class="hub" transform="translate(380, 140)">
+          <circle r="54" class="hub-ring-outer" />
+          <circle r="40" class="hub-ring-inner" />
+          <path
+            d="M-12 0a12 12 0 0 1 20.5-8.5M12 0a12 12 0 0 1-20.5 8.5"
+            class="hub-icon"
+          />
+          <circle r="3" class="hub-core" />
+        </g>
+      </svg>
+    </section>
+
+    <section class="features" aria-label="Planned capabilities">
+      <article class="feature-card">
+        <h2>Multi-Location Targets</h2>
+        <p>
+          Keep documentation trees and data collections aligned across local
+          folders, mirrors, and archive locations.
+        </p>
+      </article>
+
+      <article class="feature-card">
+        <h2>Predictable Runs</h2>
+        <p>
+          Built around clear synchronization rules so updates stay transparent,
+          repeatable, and easy to verify.
+        </p>
+      </article>
+
+      <article class="feature-card">
+        <h2>Automation Ready</h2>
+        <p>
+          Designed to slot cleanly into scheduled tasks, CI pipelines, and
+          everyday developer workflows.
+        </p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Synchronator · Pre-release</span>
+    <span>
+      Deployed with GitHub Pages &amp; GitHub Actions ·
+      <a
+        href="https://github.com/kreier/synchronator/blob/main/LICENSE"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Apache-2.0
+      </a>
+    </span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

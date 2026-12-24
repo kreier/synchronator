@@ -1,4 +1,7 @@
 # synchronator
+
+![GitHub License](https://img.shields.io/github/license/kreier/synchronator)
+
 Helper to syncronize several locations of documentation and data collection.
 
 ## Coming Soon Page
